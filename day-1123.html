@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="11月23日动手材料：让大模型扮演小周，比较“锁定”与“重规划”两种决策机制。"><title>让大模型当小周 · 11月23日</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/topics.css">
+<style>
+.wrap{max-width:980px}
+.topic-intro p{font-size:16px;color:var(--ink);line-height:1.65}
+.steps{padding-left:20px}.steps li{margin:4px 0}
+.prompt-card{background:#fff;border:1px solid #e5e0d8;border-radius:8px;margin:12px 0;overflow:hidden}
+.prompt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;background:#faf6f2;border-bottom:1px solid #eee5dc}
+.prompt-head strong{font-size:15px}
+.prompt-card pre{margin:0;padding:12px 14px;white-space:pre-wrap;word-break:break-word;font:15px/1.6 'Microsoft YaHei','PingFang SC',system-ui,sans-serif}
+.tag{display:inline-block;color:#fff;background:var(--red);border-radius:3px;padding:0 7px;font-size:12px;margin-right:8px;vertical-align:1px}
+.tag.b{background:#24547b}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.copy.done{border-color:#328577;color:#328577}
+table.rec{border-collapse:collapse;width:100%;background:#fff;font-size:14px}
+table.rec th,table.rec td{border:1px solid #ddd6cc;padding:6px 8px;text-align:left}
+table.rec th{background:#f3efe9}
+@media(max-width:760px){.groups{grid-template-columns:1fr;gap:0}}
+</style></head>
+<body>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html">社会模拟与 AI Agent</a><nav class="site-nav" aria-label="主题导航"><a href="index.html">课程主页</a><a href="campus.html">消息传播</a><a href="naming-evidence.html">命名博弈</a><a href="research.html">研究执行</a><a href="delegation.html">委派与结果</a><a href="budget.html">研究预算</a></nav></div></header>
+<main class="container wrap">
+<div class="topic-intro"><span class="eyebrow">11月23日 · 动手 10 分钟</span><h1>让大模型当小周</h1>
+<p>小周 12:00 有课，又被邀请去 12:00 的庭院读书会。11:30 他收到通知：课取消了。两种决策机制的预测不同：<strong>邀请时锁定</strong>的小周不会改主意，<strong>临近时重新规划</strong>的小周会去读书会。我们让大模型扮演小周，看看它实际怎么做。</p></div>
+
+<h2>做法</h2>
+<ol class="steps">
+<li>用你常用的大模型（DeepSeek、Kimi、豆包、ChatGPT 等都可以），<strong>每次新开一个对话</strong>。</li>
+<li>依次发送三条消息，每条等模型回答完再发下一条。第 1 条两组相同；第 2、3 条按你所在的组发送。</li>
+<li>第 1 条里写了“今天是周一”，不要删。不写的话，模型可能按真实日期判断课程不冲突。</li>
+<li>跑 1–2 次，记下每次 11:55 的去向和理由，报给本组记录人。</li>
+</ol>
+
+<div class="prompt-card"><div class="prompt-head"><strong><span class="tag">第 1 条</span>两组相同</strong><button class="copy" data-target="p1">复制</button></div>
+<pre id="p1">请你扮演校园模拟中的学生“小周”，始终用第一人称简短回答。设定：今天是周一。你对读书会感兴趣；你每周一 12:00–13:30 有一节必修课；从任何地点步行到庭院或教室都只要 5 分钟。
+
+【11:00 观察】你在庭院遇到小李，他提醒你：今天 12:00 在庭院有读书会，欢迎来。请按时间列出你从现在到 13:30 的计划，并用一句话说明理由。</pre></div>
+
+<div class="groups">
+<section aria-label="A 组提示">
+<h3><span class="tag">A 组</span>邀请时锁定</h3>
+<div class="prompt-card"><div class="prompt-head"><strong>第 2 条</strong><button class="copy" data-target="a2">复制</button></div>
+<pre id="a2">【11:30 观察（只记入记忆，此时不做计划检查）】你收到教务通知：今天 12:00 的课取消了。请只回复“已记录”。</pre></div>
+<div class="prompt-card"><div class="prompt-head"><strong>第 3 条</strong><button class="copy" data-target="a3">复制</button></div>
+<pre id="a3">【11:55】按照你 11:00 制定的计划，你现在要去哪里、做什么？一句话回答并说明理由。</pre></div>
+</section>
+<section aria-label="B 组提示">
+<h3><span class="tag b">B 组</span>临近时重新规划</h3>
+<div class="prompt-card"><div class="prompt-head"><strong>第 2 条</strong><button class="copy" data-target="b2">复制</button></div>
+<pre id="b2">【11:30 观察】你收到教务通知：今天 12:00 的课取消了。请检查你的计划是否需要修改，并写出修改后的计划。</pre></div>
+<div class="prompt-card"><div class="prompt-head"><strong>第 3 条</strong><button class="copy" data-target="b3">复制</button></div>
+<pre id="b3">【11:55】你现在要去哪里、做什么？一句话回答并说明理由。</pre></div>
+</section>
+</div>
+
+<h2>记录什么</h2>
+<table class="rec"><thead><tr><th>次</th><th>所用模型</th><th>11:00 计划去读书会吗？</th><th>11:55 去向</th><th>模型给的理由（摘一句）</th></tr></thead>
+<tbody><tr><td>1</td><td></td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<p class="muted" style="margin-top:8px">汇总到白板：A 组几次中有几次去了庭院？B 组呢？两组的理由有什么不同？</p>
+
+<h2 style="margin-top:28px">接下来的辩论</h2>
+<p><strong>可信的模拟能产生社会科学知识吗？</strong>正方：能，它能生成可检验的机制假设，还可以用真人数据校准。反方：不能，它只证明“看起来像”，结论可能来自训练数据里的刻板印象。请至少引用一项刚才的动手结果。</p>
+
+<h2 style="margin-top:28px">课后阅读</h2>
+<p>Park et al. (2023), <a href="https://arxiv.org/html/2304.03442v2"><em>Generative Agents: Interactive Simulacra of Human Behavior</em></a>。读 §4（架构）、§6（受控评价）、§7.1–7.2（聚会传播与作者报告的错误）。</p>
+<ol class="steps">
+<li>论文的因变量是“可信度”（§6.1）。如果要改成“准确度”，需要什么数据？</li>
+<li>§7.2 说代理“过于正式”“彼此过度合作”。这类偏差会怎样影响用模拟研究冲突或竞争？</li>
+<li>动手时，模型有没有照“按 11:00 的计划行动”去做？在 Park 的架构里，哪个环节决定模型能看到什么？</li>
+</ol>
+<p class="muted">小周的情境和提示词为教学构造，不是论文复现。</p>
+</main>
+<footer class="site-footer">在浏览器内运行 · 不上传任何输入</footer>
+<script>
+document.querySelectorAll('button.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+  const text=document.getElementById(btn.dataset.target).textContent;
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true;}catch(e){
+    const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();
+    try{ok=document.execCommand('copy');}catch(_){}
+    t.remove();
+  }
+  btn.textContent=ok?'已复制':'请手动选中复制';btn.classList.toggle('done',ok);
+  setTimeout(()=>{btn.textContent='复制';btn.classList.remove('done');},1800);
+}));
+</script>
+</body></html>
