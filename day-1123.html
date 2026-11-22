@@ -21,10 +21,11 @@ table.rec th{background:#f3efe9}
 <header class="site-header"><div class="header-inner"><a class="brand" href="index.html">社会模拟与 AI Agent</a><nav class="site-nav" aria-label="主题导航"><a href="index.html">课程主页</a><a href="campus.html">消息传播</a><a href="naming-evidence.html">命名博弈</a><a href="research.html">研究执行</a><a href="delegation.html">委派与结果</a><a href="budget.html">研究预算</a></nav></div></header>
 <main class="container wrap">
 <div class="topic-intro"><span class="eyebrow">11月23日 · 动手 10 分钟</span><h1>让大模型当小周</h1>
-<p>小周 12:00 有课，又被邀请去 12:00 的庭院读书会。11:30 他收到通知：课取消了。两种决策机制的预测不同：<strong>邀请时锁定</strong>的小周不会改主意，<strong>临近时重新规划</strong>的小周会去读书会。我们让大模型扮演小周，看看它实际怎么做。</p></div>
+<p>小周 12:00 有课，又被邀请去 12:00 的庭院读书会。11:30 他收到通知：课取消了。A 组的小周按<strong>邀请时锁定</strong>的方式决策，B 组的小周按<strong>临近时重新规划</strong>的方式决策。我们让大模型扮演小周，看看它实际怎么做。</p></div>
 
 <h2>做法</h2>
 <ol class="steps">
+<li>动手前，先在纸上写下你的预测：你所在组的小周，11:55 会去哪里？</li>
 <li>用你常用的大模型（DeepSeek、Kimi、豆包、ChatGPT 等都可以），<strong>每次新开一个对话</strong>。</li>
 <li>依次发送三条消息，每条等模型回答完再发下一条。第 1 条两组相同；第 2、3 条按你所在的组发送。</li>
 <li>第 1 条里写了“今天是周一”，不要删。不写的话，模型可能按真实日期判断课程不冲突。</li>
@@ -59,7 +60,7 @@ table.rec th{background:#f3efe9}
 <p class="muted" style="margin-top:8px">汇总到白板：A 组几次中有几次去了庭院？B 组呢？两组的理由有什么不同？</p>
 
 <h2 style="margin-top:28px">接下来的辩论</h2>
-<p><strong>可信的模拟能产生社会科学知识吗？</strong>正方：能，它能生成可检验的机制假设，还可以用真人数据校准。反方：不能，它只证明“看起来像”，结论可能来自训练数据里的刻板印象。请至少引用一项刚才的动手结果。</p>
+<p><strong>可信的模拟能产生社会科学知识吗？</strong>正方：能。反方：不能。正反方由开场抽签决定。论据请各组自己找，至少引用今天的两项证据，其中一项来自刚才的动手结果。</p>
 
 <h2 style="margin-top:28px">课后阅读</h2>
 <p>Park et al. (2023), <a href="https://arxiv.org/html/2304.03442v2"><em>Generative Agents: Interactive Simulacra of Human Behavior</em></a>。读 §4（架构）、§6（受控评价）、§7.1–7.2（聚会传播与作者报告的错误）。</p>
