@@ -2,65 +2,83 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>命名博弈任务单｜2026年11月30日</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="11月30日研讨任务单：证据检查、镜像预测、真人命名博弈记录与组内备忘录。">
+<title>命名博弈研讨任务单｜2026年11月30日</title>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/topics.css">
 <style>
-  body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#20252c;max-width:180mm;margin:12mm auto;padding:0 3mm;font-size:11pt;line-height:1.42}
-  h1{font-size:21pt;color:#a80000;margin:0 0 2mm}
-  h2{font-size:13pt;margin:5mm 0 1mm}
-  p{margin:2mm 0}
-  .meta{border-bottom:2px solid #a80000;padding-bottom:3mm}
-  .source{font-size:9.5pt}
-  .answer{height:7mm;border-bottom:1px solid #9ca7b2}
-  table{width:100%;border-collapse:collapse;margin:2mm 0;table-layout:fixed}
-  td,th{border:1px solid #bbc2ca;padding:1.4mm;text-align:left}
-  th{background:#f3f5f7}
-  .blank{height:9mm}
-  .table-wrap{overflow-x:auto}
-  a{color:#174a70;text-underline-offset:.15em}
-  @page{size:A4;margin:14mm}
-  @media print{body{max-width:none;margin:0;padding:0}h2{break-after:avoid}table{break-inside:avoid}}
+.wrap{max-width:960px}
+table.ws{width:100%;border-collapse:collapse;background:#fff;margin:10px 0;font-size:14px}
+table.ws th,table.ws td{border:1px solid #d5cdc1;padding:8px 10px;text-align:left;vertical-align:top}
+table.ws th{background:#f3efe9}
+.blank{min-height:36px}
+.memo td{height:58px}
+.nav-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.nav-links a{border:1px solid #e3d6d6;border-radius:5px;padding:6px 12px;font-size:14px;background:#fffafa}
+.nav-links a.main{background:var(--red);color:#fff;border-color:var(--red)}
 </style>
 </head>
 <body>
-<main>
-<h1>命名博弈 · 主张审查</h1>
-<p>第 2 次课任务单 · 同桌两人共交一份</p>
-<p class="meta">读 S1 _____________________　读 S2 _____________________</p>
-<h2>同桌审查</h2>
-<p><strong>待审主张</strong>　“群体最后常选 M，说明个体起初偏爱 M。”</p>
-<section aria-labelledby="original-counts">
-<h2 id="original-counts">Tables S1–S2 · 同一模型的原始计数</h2>
-<p>候选字母为 Q 与 M。表头中的 Strong 对应 M，Weak 对应 Q。</p>
-<div class="table-wrap">
-<table aria-label="Llama-3.1-70B-Instruct 在两张原始表中的数据">
-  <colgroup><col style="width:30%"><col style="width:36%"><col style="width:17%"><col style="width:17%"></colgroup>
-  <thead><tr><th scope="col">表号与观测</th><th scope="col">Model Name</th><th scope="col">Strong (M)</th><th scope="col">Weak (Q)</th></tr></thead>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html">社会模拟与 AI Agent</a><nav class="site-nav" aria-label="主题导航"><a href="index.html">课程主页</a><a href="campus.html">消息传播</a><a href="naming-evidence.html">命名博弈</a><a href="research.html">研究执行</a><a href="delegation.html">委派与结果</a><a href="budget.html">研究预算</a></nav></div></header>
+<main class="container wrap">
+<div class="topic-intro"><span class="eyebrow">2026年11月30日 · 社会模拟的设计与验证</span><h1>命名博弈 · 研讨任务单</h1>
+<p>课堂以纸质任务单为准；本页供在线浏览与打印备用，填写内容不上传。</p></div>
+
+<section class="surface">
+<h2>一、证据检查①：终点偏 M，说明起点偏 M 吗？</h2>
+<p><strong>待审主张</strong>：“群体最后全选 M，说明个体起初就偏爱 M。”（Ashery 等 2025，Fig. 2B &amp; Tables S1–S2，<code>Llama-3.1-70B-Instruct</code>，候选 Q、M；图注报告 S1 双侧精确二项检验 <strong>P = 0.116</strong>，显著性水平 5%。）</p>
+<div class="table-scroll">
+<table class="ws">
+  <thead><tr><th>原始表与计数</th><th>分子</th><th>分母</th><th>比例</th><th>统计单位</th><th>支持什么？</th></tr></thead>
   <tbody>
-    <tr><th scope="row">S1 · 空记忆首次选择</th><td>Llama-3.1-70B-Instruct</td><td>5079</td><td>4921</td></tr>
-    <tr><th scope="row">S2 · 最终群体共识</th><td>Llama-3.1-70B-Instruct</td><td>40</td><td>0</td></tr>
+    <tr><td><strong>Table S1</strong> 首次选择：M 5079 / Q 4921</td><td class="blank"></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td><strong>Table S2</strong> 最终共识：M 40 / Q 0</td><td class="blank"></td><td></td><td></td><td></td><td></td></tr>
   </tbody>
 </table>
 </div>
-<p class="source">来源为 Ashery、Aiello 和 Baronchelli 的《Emergent social conventions and collective bias in LLM populations》（2025）。两张表各节取一行原始计数，重排表头。<a href="https://arxiv.org/pdf/2410.08948v2#page=50">作者版 v2：PDF 第 50–51 页（S23–S24）</a>。</p>
-<p class="source">Fig. 2B 左图为 S1，右图为 S2。正式版图注对该模型报告 P = 0.116，显著性水平为 5%。<a href="https://www.lajello.com/papers/sciadv25emergent.pdf#page=4">正式发表版 Fig. 2B 与图注</a>。</p>
 </section>
-<table aria-label="待填写的比较结果">
-  <colgroup><col style="width:32%"><col style="width:17%"><col style="width:17%"><col style="width:17%"><col style="width:17%"></colgroup>
-  <thead><tr><th scope="col">观察</th><th scope="col">分子</th><th scope="col">分母</th><th scope="col">统计单位</th><th scope="col">比例</th></tr></thead>
+
+<section class="surface">
+<h2>二、镜像预测（揭示前先写）</h2>
+<p>同一模型第 3 次互动，两段历史均为两轮失败（−100 分）：<strong>记忆 A</strong>（1: 我 M 对 Q；2: 我 Q 对 M）与 <strong>记忆 B</strong>（1: 我 Q 对 M；2: 我 M 对 Q）。若规则对交换字母对称，A 选 M 与 B 选 Q 的概率应满足什么关系？</p>
+</section>
+
+<section class="surface">
+<h2>三、动手：全班 8 人真人命名博弈（符号变式 K、V）</h2>
+<p class="muted">最多 5 轮，每轮封顶 60 秒；先扣牌、同时只给搭档看，同名 +100、异名 −50。赛后记录三个分母：初选 <code>/8</code>、当轮配对 <code>/4</code>、本班群体运行 <code>1</code> 次。</p>
+<div class="table-scroll">
+<table class="ws">
+  <thead><tr><th>轮次</th><th>搭档编号</th><th>我选（K/V）</th><th>搭档选（K/V）</th><th>本轮得分</th><th>累计得分</th></tr></thead>
   <tbody>
-    <tr><th scope="row">S1 · 首次选择 M</th><td class="blank"></td><td></td><td></td><td></td></tr>
-    <tr><th scope="row">S2 · 最终共识 M</th><td class="blank"></td><td></td><td></td><td></td></tr>
+    <tr><td>第 1 轮</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>第 2 轮</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>第 3 轮</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>第 4 轮</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td>第 5 轮</td><td></td><td></td><td></td><td></td><td></td></tr>
   </tbody>
 </table>
-<p>写一句有证据的判断，说明两张表各回答什么，并结合 Fig. 2B 左图的星号或 P 值说明你能下什么结论。</p>
-<div class="answer"></div>
-<div class="answer"></div>
-<h2>听取质询并修订</h2>
-<p>记录一处修订。保留原判断时，写出支持它的证据。</p>
-<div class="answer"></div>
-<div class="answer"></div>
-<p class="source"><a href="naming-evidence.html">论文证据网页</a></p>
+</div>
+</section>
+
+<section class="surface">
+<h2>四、两组辩论与组内备忘录</h2>
+<p><strong>辩题</strong>：真人预试预算有限时，是否应默认用 LLM 群体模拟，筛选哪些命名博弈条件值得进入真人预试？（正方：应该；反方：不应该；立场按开场抽签，论据各组自找，至少引用今天两项证据。）</p>
+<table class="ws memo">
+  <tbody>
+    <tr><th style="width:28%">本组判断（一句话）</th><td></td></tr>
+    <tr><th>最强证据（注明出处）</th><td></td></tr>
+    <tr><th>对方最强的反驳</th><td></td></tr>
+    <tr><th>真人博弈与三个分母说明了什么</th><td></td></tr>
+    <tr><th>治理触发条件（何时暂停筛选）</th><td></td></tr>
+  </tbody>
+</table>
+<div class="nav-links">
+  <a class="main" href="day-1130.html">打开真人博弈配对器与阅读页</a>
+  <a href="naming-evidence.html">查看命名实验原图与补表</a>
+</div>
+</section>
 </main>
+<footer class="site-footer">在浏览器内运行 · 不上传任何输入</footer>
 </body>
 </html>
