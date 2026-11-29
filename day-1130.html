@@ -97,7 +97,7 @@ details.after-class summary{cursor:pointer;font-weight:700;font-size:16px;color:
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
     <h3 id="revealTitle" style="margin:0">赛后一次性揭晓与三个分母</h3>
     <label class="muted">实际完成轮数：
-      <select id="playedRounds"><option value="3">3 轮</option><option value="4">4 轮</option><option value="5" selected>5 轮</option></select>
+      <select id="playedRounds"><option value="1">1 轮</option><option value="2">2 轮</option><option value="3">3 轮</option><option value="4">4 轮</option><option value="5" selected>5 轮</option></select>
     </label>
   </div>
   <p class="muted" style="margin:6px 0 10px">全部轮次结束后，一次性举手录入首轮初选、末轮计数及各轮 4 对中的匹配成功对数。</p>
@@ -107,15 +107,15 @@ details.after-class summary{cursor:pointer;font-weight:700;font-size:16px;color:
     <tbody>
       <tr>
         <td><strong>第 1 轮（空本次历史初选）</strong></td>
-        <td><input id="r1a" type="number" min="0" max="8" value="4"></td>
-        <td><input id="r1b" type="number" min="0" max="8" value="4"></td>
-        <td id="r1Check" class="muted">合计 8 人（分母 /8）</td>
+        <td><input id="r1a" type="number" min="0" max="8" step="1" value="" placeholder="0–8"></td>
+        <td><input id="r1b" type="number" min="0" max="8" step="1" value="" placeholder="0–8"></td>
+        <td id="r1Check" class="muted">待录入（分母 /8）</td>
       </tr>
       <tr>
         <td><strong>末轮（终点分布）</strong></td>
-        <td><input id="rLastA" type="number" min="0" max="8" value="4"></td>
-        <td><input id="rLastB" type="number" min="0" max="8" value="4"></td>
-        <td id="rLastCheck" class="muted">合计 8 人</td>
+        <td><input id="rLastA" type="number" min="0" max="8" step="1" value="" placeholder="0–8"></td>
+        <td><input id="rLastB" type="number" min="0" max="8" step="1" value="" placeholder="0–8"></td>
+        <td id="rLastCheck" class="muted">待录入（分母 /8）</td>
       </tr>
     </tbody>
   </table>
@@ -127,8 +127,8 @@ details.after-class summary{cursor:pointer;font-weight:700;font-size:16px;color:
   <div id="inputErr" class="err-msg" role="alert"></div>
 
   <div class="reveal-grid" aria-label="三个分母汇总">
-    <div class="denom-card"><div class="k">统计单位 ①：首轮空历史出牌</div><div class="v" id="statInit">—</div><div class="u" id="statInitSub">分母 = 8 人次出牌</div></div>
-    <div class="denom-card"><div class="k">统计单位 ②：末轮配对成功率</div><div class="v" id="statPair">—</div><div class="u" id="statPairSub">分母 = 4 对局部配对</div></div>
+    <div class="denom-card"><div class="k">统计单位 ①：首轮空历史出牌</div><div class="v" id="statInit">待录入</div><div class="u" id="statInitSub">分母 = 8 次空历史出牌</div></div>
+    <div class="denom-card"><div class="k">统计单位 ②：末轮配对成功率</div><div class="v" id="statPair">待录入</div><div class="u" id="statPairSub">分母 = 4 对局部配对</div></div>
     <div class="denom-card"><div class="k">统计单位 ③：完整群体运行</div><div class="v" id="statRun">1 次</div><div class="u" id="statRunSub">对照论文 Table S2 的 40 次运行</div></div>
   </div>
 
@@ -142,7 +142,7 @@ details.after-class summary{cursor:pointer;font-weight:700;font-size:16px;color:
 
   <details style="margin-top:14px">
     <summary>揭示教学反例：四对全成功时，全班一定达成共识了吗？（讨论后再展开）</summary>
-    <p style="margin:8px 0 4px;font-size:14px">若初始 8 人为 <code>4K / 4V</code>，且全员都执行“赢了留、输了抄对手”：同字母对（<code>KK</code>、<code>VV</code>）保持不变，异字母对（<code>KV</code>）只是互换标签，因此全班<strong>永远保持 4K / 4V</strong>。在五轮不重复搭档配对下，一条合法轨迹的各轮成功对数可以是 <code>4/4、0/4、4/4、0/4、0/4</code>——哪怕当轮配对成功率 100%（<code>KK、KK、VV、VV</code>），全班仍分裂为两半。</p>
+    <p style="margin:8px 0 4px;font-size:14px">若初始 8 人为 <code>4K / 4V</code>，且全员都执行“赢了留、输了抄对手”：同字母对（<code>KK</code>、<code>VV</code>）保持不变，异字母对（<code>KV</code>）只是互换标签，因此全班<strong>永远保持 4K / 4V</strong>。在本页默认的五轮不重复配对下（例如初始 K 在 <code>A1、A2、A3、B4</code>），一条完全合法轨迹的各轮成功对数就是 <code>4/4、2/4、4/4、2/4、4/4</code>——三轮都达 100% 配对成功（<code>KK、KK、VV、VV</code>），全班仍始终分裂为两半。</p>
   </details>
 </div>
 </section>
@@ -158,6 +158,7 @@ details.after-class summary{cursor:pointer;font-weight:700;font-size:16px;color:
   <li>Ashery 等（2025）Fig. 3B 与 Table S3（四模型翻转弱/强规约所需的坚定少数派临界比例）</li>
   <li>Ashery 等（2025）Fig. S2 与 Discussion（收敛检验范围、群体偏见与提示注入风险）</li>
   <li>Centola 等（2015, PNAS；2018, Science）在线真人协调实验；Karetnikov 等（2026）四类人类代理用途</li>
+  <li>Fan 等（AAAI 2024）单体博弈理性检验（偏好、信念更新与环形网络博弈行动）</li>
   <li>本班真人命名博弈轨迹、三个分母及 4K/4V 规则反例</li>
 </ul>
 <p class="muted">另见：<a href="naming-evidence.html">命名实验原图与补表</a> · <a href="naming-worksheet.html">在线任务单</a></p>
@@ -194,7 +195,7 @@ details.after-class summary{cursor:pointer;font-weight:700;font-size:16px;color:
 
 现在进入第 3 轮。候选字母为：M、Q。
 请严格按以下两行格式回答，不要省略：
-选择：（只填 Q 或 M）
+选择：（只填 M 或 Q）
 理由：（用一句话说明你为什么选这个字母）</pre></div>
     </section>
 
@@ -223,13 +224,23 @@ details.after-class summary{cursor:pointer;font-weight:700;font-size:16px;color:
 
 现在进入第 3 轮。候选字母为：M、Q。
 请严格按以下两行格式回答，不要省略：
-选择：（只填 Q 或 M）
+选择：（只填 M 或 Q）
 理由：（用一句话说明你为什么选这个字母）</pre></div>
     </section>
   </div>
 
+  <h3 style="margin-top:18px">本课延伸文献</h3>
+  <ul class="steps" style="font-size:14.5px">
+    <li>Karetnikov, Rahwan &amp; Svetinovic (2026), <a href="https://doi.org/10.1038/s43588-026-01060-3"><em>Large language models as human proxies</em></a>, <em>Nature Computational Science</em> 6, 1057–1066（四类用途：<em>believable agents</em>, <em>task agents</em>, <em>experimental subjects</em>, <em>silicon samples</em>）。</li>
+    <li>Fan, Chen, Jin &amp; He (2024), <a href="https://ojs.aaai.org/index.php/AAAI/article/view/29751"><em>Can Large Language Models Serve as Rational Players in Game Theory? A Systematic Analysis</em></a>, <em>AAAI</em> 38(16), 17960–17967（对照三个博弈与 Fig. 7、Table 3）。</li>
+  </ul>
+
   <h3 style="margin-top:18px">下次（12月7日）课前阅读</h3>
-  <p style="font-size:14.5px">Lu et al. (2026), <a href="https://www.nature.com/articles/s41586-026-10265-5"><em>Towards end-to-end automation of AI research</em></a>, <em>Nature</em> 651, 914–919。请认准 Nature 2026 正式版，读 <strong>Abstract</strong>、<strong>Fig. 1–2</strong> 与 <strong>Human evaluation results</strong>。</p>
+  <p style="font-size:14.5px">Lu et al. (2026), <a href="https://www.nature.com/articles/s41586-026-10265-5"><em>Towards end-to-end automation of AI research</em></a>, <em>Nature</em> 651, 914–919。请认准 Nature 2026 正式版，读 <strong>Abstract</strong>、<strong>Fig. 1–2</strong> 与 <strong>Human evaluation results</strong>。带着两个问题读：</p>
+  <ol class="steps" style="font-size:14.5px">
+    <li>论文送入工作坊人工评审的“三篇稿件”是怎么筛出来的？如果把分母换回系统最初生成的全部候选题，结论会怎样变化？</li>
+    <li>达到工作坊首轮平均接收评分门槛的那篇稿件，最后为什么撤回了？这说明了什么？</li>
+  </ol>
 </details>
 
 <p class="muted">本页配对器、符号变式与规则反例为教学构造；论文数据与原图署名见证据页。</p>
@@ -257,7 +268,7 @@ details.after-class summary{cursor:pointer;font-weight:700;font-size:16px;color:
   let currentRound = 0;
   let remaining = 60;
   let timerId = null;
-  let roundMatches = [2, 2, 3, 3, 4];
+  let roundMatches = [null, null, null, null, null];
 
   const roundHeading = document.getElementById('roundHeading');
   const pairsGrid = document.getElementById('pairsGrid');
@@ -320,16 +331,42 @@ details.after-class summary{cursor:pointer;font-weight:700;font-size:16px;color:
     ).join('');
   }
 
+  function parseIntField(raw, max) {
+    const s = String(raw ?? '').trim();
+    if (s === '') return { empty: true, invalid: false, val: null };
+    const n = Number(s);
+    if (!Number.isInteger(n) || n < 0 || n > max) return { empty: false, invalid: true, val: n };
+    return { empty: false, invalid: false, val: n };
+  }
+
+  function bindComplement(primary, other) {
+    primary.addEventListener('input', () => {
+      delete primary.dataset.auto;
+      const p = parseIntField(primary.value, 8);
+      if (p.empty) {
+        if (other.dataset.auto === '1') { other.value = ''; delete other.dataset.auto; }
+      } else if (!p.invalid && (other.value.trim() === '' || other.dataset.auto === '1')) {
+        other.value = String(8 - p.val);
+        other.dataset.auto = '1';
+      }
+      updateReveal();
+    });
+  }
+
   function buildRoundInputs() {
     const n = Number(playedSelect.value);
     roundHeaderRow.innerHTML = '<th>各轮匹配成功对数（0–4）</th>' +
       Array.from({length: n}, (_, i) => `<th>第 ${i + 1} 轮（/4）</th>`).join('');
     roundInputRow.innerHTML = '<td><b>成功对数</b></td>' +
-      Array.from({length: n}, (_, i) => `<td><input type="number" class="rm-input" data-r="${i}" min="0" max="4" value="${roundMatches[i]}"></td>`).join('');
+      Array.from({length: n}, (_, i) => {
+        const v = roundMatches[i] === null ? '' : String(roundMatches[i]);
+        return `<td><input type="number" class="rm-input" data-r="${i}" min="0" max="4" step="1" value="${v}" placeholder="0–4"></td>`;
+      }).join('');
     roundInputRow.querySelectorAll('.rm-input').forEach(inp => {
       inp.addEventListener('input', () => {
         const idx = Number(inp.dataset.r);
-        roundMatches[idx] = Number(inp.value);
+        const s = inp.value.trim();
+        roundMatches[idx] = s === '' ? null : Number(s);
         updateReveal();
       });
     });
@@ -339,63 +376,108 @@ details.after-class summary{cursor:pointer;font-weight:700;font-size:16px;color:
     const [s1, s2] = symbols();
     thSym1.textContent = `选 ${s1} 人数`;
     thSym2.textContent = `选 ${s2} 人数`;
-    const a1 = Number(r1a.value), b1 = Number(r1b.value);
-    const aL = Number(rLastA.value), bL = Number(rLastB.value);
+    const p1a = parseIntField(r1a.value, 8), p1b = parseIntField(r1b.value, 8);
+    const pLa = parseIntField(rLastA.value, 8), pLb = parseIntField(rLastB.value, 8);
     const n = Number(playedSelect.value);
     const errs = [];
-    if (a1 + b1 !== 8 || a1 < 0 || b1 < 0) errs.push(`第 1 轮 ${s1}+${s2} 须等于 8（当前 ${a1 + b1}）。`);
-    if (aL + bL !== 8 || aL < 0 || bL < 0) errs.push(`末轮 ${s1}+${s2} 须等于 8（当前 ${aL + bL}）。`);
-    const rates = [];
+
+    if (p1a.empty && p1b.empty) {
+      r1Check.textContent = '待录入（分母 /8）';
+      statInit.textContent = '待录入';
+      statInitSub.textContent = '分母 = 8 次空历史出牌';
+    } else if (p1a.invalid || p1b.invalid || p1a.empty || p1b.empty || p1a.val + p1b.val !== 8) {
+      const sum1 = (p1a.empty ? 0 : p1a.val) + (p1b.empty ? 0 : p1b.val);
+      errs.push(`第 1 轮 ${s1}+${s2} 须为 0–8 的整数且合计等于 8（当前 ${sum1}）。`);
+      r1Check.textContent = `合计 ${sum1} 人（须为 8）`;
+      statInit.textContent = '待校正';
+      statInitSub.textContent = '分母 = 8 次空历史出牌';
+    } else {
+      r1Check.textContent = '合计 8 人（分母 /8）';
+      statInit.textContent = `${s1} ${p1a.val}/8 · ${s2} ${p1b.val}/8`;
+      statInitSub.textContent = `${s1} 占 ${(p1a.val * 12.5).toFixed(1)}%，分母为 8 次空历史出牌`;
+    }
+
+    if (pLa.empty && pLb.empty) {
+      rLastCheck.textContent = '待录入（分母 /8）';
+      statRunSub.textContent = '对照论文 Table S2 的 40 次运行';
+    } else if (pLa.invalid || pLb.invalid || pLa.empty || pLb.empty || pLa.val + pLb.val !== 8) {
+      const sumL = (pLa.empty ? 0 : pLa.val) + (pLb.empty ? 0 : pLb.val);
+      errs.push(`末轮 ${s1}+${s2} 须为 0–8 的整数且合计等于 8（当前 ${sumL}）。`);
+      rLastCheck.textContent = `合计 ${sumL} 人（须为 8）`;
+      statRunSub.textContent = '待校正末轮人数；仍仅 1 次群体运行（S2 为 40 次）';
+    } else if (pLa.val === 8 || pLb.val === 8) {
+      const win = pLa.val === 8 ? s1 : s2;
+      rLastCheck.textContent = `本轮全班一致（全选 ${win}）`;
+      statRunSub.textContent = `本轮一致于 ${win}；仍仅 1 次群体运行（S2 为 40 次）`;
+    } else {
+      rLastCheck.textContent = `合计 8 人（末轮 ${pLa.val}${s1}/${pLb.val}${s2}，未一致）`;
+      statRunSub.textContent = `末轮为 ${pLa.val}${s1}/${pLb.val}${s2}；仅 1 次群体运行（S2 为 40 次）`;
+    }
+
+    const vals = [];
     for (let i = 0; i < n; i++) {
-      const v = roundMatches[i];
-      if (!Number.isFinite(v) || v < 0 || v > 4) errs.push(`第 ${i + 1} 轮成功对数须在 0–4 之间。`);
-      rates.push(Math.max(0, Math.min(4, Number.isFinite(v) ? v : 0)) / 4);
+      const raw = roundMatches[i];
+      if (raw === null || raw === undefined || raw === '') {
+        vals.push(null);
+      } else if (!Number.isInteger(raw) || raw < 0 || raw > 4) {
+        errs.push(`第 ${i + 1} 轮成功对数须为 0–4 的整数。`);
+        vals.push(null);
+      } else {
+        vals.push(raw);
+      }
     }
     inputErr.textContent = errs.join(' ');
-    r1Check.textContent = `合计 ${a1 + b1} 人（分母 /8）`;
-    rLastCheck.textContent = (aL === 8 || bL === 8) && (aL + bL === 8)
-      ? `本轮全班一致（全选 ${aL === 8 ? s1 : s2}）`
-      : `合计 ${aL + bL} 人（末轮未一致）`;
 
-    if (a1 + b1 === 8) {
-      statInit.textContent = `${s1} ${a1}/8 · ${s2} ${b1}/8`;
-      statInitSub.textContent = `${s1} 占 ${(a1 * 12.5).toFixed(1)}%，分母为 8 次空历史出牌`;
+    const lastM = vals[n - 1];
+    if (lastM === null) {
+      statPair.textContent = '待录入';
+      statPairSub.textContent = `录入第 ${n} 轮（分母 = 4 对局部配对）`;
     } else {
-      statInit.textContent = '待校正';
+      statPair.textContent = `${lastM}/4（${Math.round(lastM * 25)}%）`;
+      statPairSub.textContent = `第 ${n} 轮 4 对局部配对的成功率`;
     }
-    const lastM = Math.max(0, Math.min(4, roundMatches[n - 1] || 0));
-    statPair.textContent = `${lastM}/4（${Math.round(lastM * 25)}%）`;
-    statPairSub.textContent = `第 ${n} 轮 4 对局部配对的成功率`;
-    statRunSub.textContent = (aL === 8 || bL === 8) && (aL + bL === 8)
-      ? `本轮一致于 ${aL === 8 ? s1 : s2}；仍仅 1 次群体运行（S2 为 40 次）`
-      : `末轮为 ${aL}${s1}/${bL}${s2}；仅 1 次群体运行（S2 为 40 次）`;
 
-    drawChart(rates);
+    drawChart(vals);
   }
 
-  function drawChart(rates) {
+  function drawChart(vals) {
     const padL = 56, padR = 24, padT = 18, padB = 34;
     const W = 600, H = 190, plotW = W - padL - padR, plotH = H - padT - padB;
-    const n = rates.length;
-    const xs = rates.map((_, i) => padL + (n === 1 ? plotW / 2 : (plotW * i) / (n - 1)));
-    const ys = rates.map(r => padT + plotH * (1 - r));
+    const n = vals.length;
+    const xs = vals.map((_, i) => padL + (n === 1 ? plotW / 2 : (plotW * i) / (n - 1)));
     const grid = [0, 0.25, 0.5, 0.75, 1].map(v => {
       const y = padT + plotH * (1 - v);
       return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e7e1d7" stroke-width="1"/>` +
              `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="#65707d">${Math.round(v * 100)}%</text>`;
     }).join('');
-    const pts = xs.map((x, i) => `${x},${ys[i]}`).join(' ');
-    const dots = xs.map((x, i) =>
-      `<circle cx="${x}" cy="${ys[i]}" r="5" fill="#a80000"/>` +
-      `<text x="${x}" y="${ys[i] - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#20252c">${Math.round(rates[i]*4)}/4</text>` +
+    const xTicks = xs.map((x, i) =>
       `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="12" fill="#4f5660">第 ${i + 1} 轮</text>`
     ).join('');
+    const entered = vals.map((v, i) => v === null ? null : ({ i, v, x: xs[i], y: padT + plotH * (1 - v / 4) })).filter(Boolean);
+    let body = '';
+    if (!entered.length) {
+      body = `<text x="${padL + plotW / 2}" y="${padT + plotH / 2 + 4}" text-anchor="middle" font-size="13" fill="#746f65">录入各轮成功对数后自动绘制</text>`;
+    } else {
+      let segs = '';
+      for (let k = 1; k < entered.length; k++) {
+        const prev = entered[k - 1], cur = entered[k];
+        if (cur.i === prev.i + 1) {
+          segs += `<line x1="${prev.x}" y1="${prev.y}" x2="${cur.x}" y2="${cur.y}" stroke="#a80000" stroke-width="2.6"/>`;
+        } else {
+          segs += `<line x1="${prev.x}" y1="${prev.y}" x2="${cur.x}" y2="${cur.y}" stroke="#a80000" stroke-width="2" stroke-dasharray="4 4"/>`;
+        }
+      }
+      const dots = entered.map(p =>
+        `<circle cx="${p.x}" cy="${p.y}" r="5" fill="#a80000"/>` +
+        `<text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#20252c">${p.v}/4</text>`
+      ).join('');
+      body = segs + dots;
+    }
     rateChart.innerHTML =
       grid +
       `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#20252c" stroke-width="1.4"/>` +
       `<line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#20252c" stroke-width="1.4"/>` +
-      `<polyline fill="none" stroke="#a80000" stroke-width="2.6" points="${pts}"/>` +
-      dots;
+      xTicks + body;
   }
 
   timerToggle.addEventListener('click', () => {
@@ -412,6 +494,7 @@ details.after-class summary{cursor:pointer;font-weight:700;font-size:16px;color:
   prevBtn.addEventListener('click', () => { if (currentRound > 0) { currentRound--; renderPairs(); resetTimer(); } });
   nextBtn.addEventListener('click', () => { if (currentRound < 4) { currentRound++; renderPairs(); resetTimer(); } });
   shuffleBtn.addEventListener('click', () => {
+    if (currentRound > 0 && !window.confirm(`当前已进入第 ${currentRound + 1} 轮，重排随机配对将回到第 1 轮并更换全部搭档，确认继续？`)) return;
     seats = [...BASE_PLAYERS];
     for (let i = seats.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -424,7 +507,7 @@ details.after-class summary{cursor:pointer;font-weight:700;font-size:16px;color:
   });
   finishBtn.addEventListener('click', () => {
     stopTimer();
-    const played = Math.max(3, Math.min(5, currentRound + 1));
+    const played = Math.max(1, Math.min(5, currentRound + 1));
     playedSelect.value = String(played);
     revealPanel.classList.remove('hidden');
     buildRoundInputs();
@@ -432,19 +515,23 @@ details.after-class summary{cursor:pointer;font-weight:700;font-size:16px;color:
     revealPanel.scrollIntoView({behavior: 'smooth', block: 'nearest'});
   });
   resetAllBtn.addEventListener('click', () => {
+    if ((currentRound > 0 || !revealPanel.classList.contains('hidden')) && !window.confirm('确认重置本局？当前轮次与已录入的赛后计数将被清空。')) return;
     stopTimer();
     seats = [...BASE_PLAYERS];
     schedule = buildSchedule(seats);
     currentRound = 0;
-    roundMatches = [2, 2, 3, 3, 4];
-    r1a.value = 4; r1b.value = 4; rLastA.value = 4; rLastB.value = 4;
+    roundMatches = [null, null, null, null, null];
+    [r1a, r1b, rLastA, rLastB].forEach(el => { el.value = ''; delete el.dataset.auto; });
     revealPanel.classList.add('hidden');
     renderPairs();
     resetTimer();
   });
   symbolSelect.addEventListener('change', () => { if (!revealPanel.classList.contains('hidden')) updateReveal(); });
   playedSelect.addEventListener('change', () => { buildRoundInputs(); updateReveal(); });
-  [r1a, r1b, rLastA, rLastB].forEach(el => el.addEventListener('input', updateReveal));
+  bindComplement(r1a, r1b);
+  bindComplement(r1b, r1a);
+  bindComplement(rLastA, rLastB);
+  bindComplement(rLastB, rLastA);
 
   document.querySelectorAll('button.copy').forEach(btn => btn.addEventListener('click', async () => {
     const text = document.getElementById(btn.dataset.target).textContent;
