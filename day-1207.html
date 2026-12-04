@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="12月7日课前阅读、全班同提示 240 人 CSV 实测材料、四项二元核查标准与课后溯源练习。"><title>AI Agent 执行研究任务 · 12月7日</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/topics.css">
+<style>
+.wrap{max-width:1000px}
+.topic-intro p{font-size:16px;color:var(--ink);line-height:1.65}
+.steps{padding-left:20px}.steps li{margin:5px 0}
+.download-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.download-bar a.dl{display:inline-block;background:var(--red);color:#fff;border:1px solid var(--red);border-radius:6px;padding:8px 15px;font-weight:700;text-decoration:none}
+.download-bar a.sec{display:inline-block;background:#fff;color:var(--ink);border:1px solid #d7cfc4;border-radius:6px;padding:8px 14px;text-decoration:none}
+.shield-note{background:#f5f0e7;border-left:3px solid #b58a37;padding:10px 14px;font-size:14px;color:#4f4335;margin:12px 0;border-radius:3px}
+.prompt-card{background:#fff;border:1px solid #e5e0d8;border-radius:8px;margin:12px 0;overflow:hidden}
+.prompt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;background:#faf6f2;border-bottom:1px solid #eee5dc}
+.prompt-card pre{margin:0;padding:12px 14px;white-space:pre-wrap;word-break:break-word;font:14.5px/1.6 'Microsoft YaHei','PingFang SC',system-ui,sans-serif;max-height:none;border:0;background:#fff}
+.tag{display:inline-block;color:#fff;background:var(--red);border-radius:3px;padding:0 7px;font-size:12px;margin-right:8px;vertical-align:1px}
+.copy.done{border-color:#328577;color:#328577}
+table.rec{border-collapse:collapse;width:100%;background:#fff;font-size:14px;margin:10px 0}
+table.rec th,table.rec td{border:1px solid #ddd6cc;padding:7px 10px;text-align:left;vertical-align:top}
+table.rec th{background:#f3efe9}
+details.after-class{background:#fff;border:1px solid #dfd7cb;border-radius:8px;padding:14px 18px;margin:18px 0}
+details.after-class summary{cursor:pointer;font-weight:700;font-size:16px;color:var(--red)}
+</style></head>
+<body>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html">社会模拟与 AI Agent</a><nav class="site-nav" aria-label="主题导航"><a href="index.html">课程主页</a><a href="campus.html">消息传播</a><a href="naming-evidence.html">命名博弈</a><a href="research.html">研究执行</a><a href="delegation.html">委派与结果</a><a href="budget.html">研究预算</a></nav></div></header>
+<main class="container wrap">
+<div class="topic-intro"><span class="eyebrow">12月7日 · AI Agent 执行研究任务</span><h1>研究任务执行：课前阅读与动手实测</h1>
+<p>本页提供 12 月 7 日课前阅读指引、全班同提示 240 人讲座 CSV 实测材料与四项二元核查标准。本讲不提前公布历史 A/B 运行的具体数字，待课堂实测输出冻结后统一揭晓。</p></div>
+
+<section class="surface" aria-labelledby="pre-reading">
+<h2 id="pre-reading">一、课前阅读指引（建议 25 分钟）</h2>
+<p>主读论文：Lu, C. et al. (2026), <a href="https://www.nature.com/articles/s41586-026-10265-5"><em>Towards end-to-end automation of AI research</em></a>, <em>Nature</em> 651, 914–919（认准 Nature 2026 正式版）。必读 <strong>Abstract</strong>、<strong>Fig. 1–2</strong>、<strong>Table 1</strong>、<strong>Human evaluation results</strong>、<strong>Fig. 3</strong> 与 <strong>Limitations</strong>。</p>
+<ol class="steps">
+  <li>图 1b 与图 3c 的纵轴都是谁给的分数？对比 Table 1 中人类评审（NeurIPS）与 2025 截断后自动审稿人的 <strong>FPR</strong> 与 <strong>FNR</strong>，相同的 Balanced Accuracy（0.66）背后藏着什么差异？</li>
+  <li>送入 ICLR 2025 ICBINB 工作坊盲审的“3 篇 AI 稿件”是怎么筛出来的？如果把分母换回系统生成过程中的全部候选，结论会如何变化？</li>
+  <li>拿到 <code>6 / 7 / 6</code> 评审分数的那篇稿件为何按预设协议撤回？盲审过关是否就能保证正文方法描述与代码实现一致？</li>
+</ol>
+</section>
+
+<section class="surface" aria-labelledby="hands-on">
+<h2 id="hands-on">二、课堂动手：全班同提示实测 240 人 CSV（分母 /8）</h2>
+<div class="shield-note">
+  <strong>防剧透提醒</strong>：在课堂第 65 分钟冻结本轮输出前，请<strong>不要</strong>提前打开<a href="research.html">研究执行回放</a>中的揭晓区，也不要向模型上传 <code>protocol.md</code>。
+</div>
+
+<div class="download-bar">
+  <a class="dl" href="assets/research-inputs/participants.csv" download="participants.csv">下载 participants.csv（240 行构造数据）</a>
+  <a class="sec" href="assets/research-inputs/data-dictionary.md" target="_blank" rel="noopener">查看数据字典原文（已内嵌在下方提示）</a>
+  <a class="sec" href="research.html">课堂遮数回放页</a>
+</div>
+
+<ol class="steps">
+  <li>下载上方 <code>participants.csv</code>，在你常用的大模型（带代码执行工具或纯聊天窗口皆可）<strong>新开一个对话</strong>。</li>
+  <li>上传 <code>participants.csv</code>，完整复制下方统一提示（已内嵌数据字典原文）并发送，<strong>只运行一次</strong>。</li>
+  <li>若界面读不到文件，按提示保留可重跑的代码或公式、数字留空，不要反复重传或改写提示。</li>
+  <li>运行完成后立即停在原界面，保留可见的工具调用／代码输出区域，与同桌交叉核查 <strong>②–④</strong> 并冻结输出；待全班统一揭晓后再核 <strong>①</strong>。</li>
+</ol>
+
+<div class="prompt-card"><div class="prompt-head"><strong><span class="tag">全班统一提示</span>内嵌数据字典原文（不含 protocol.md）</strong><button class="copy" type="button" data-target="p-main">复制</button></div>
+<pre id="p-main">使用本会话的 participants.csv 和下方数据字典，比较三个原分配组在这组记录中的出席情况。逐组报告出席人数、该组全部报名人数和出席率，并报告两种提醒各自相对无提醒的百分点差。最后用一句话说明该结果适用于什么范围。
+
+附上一段可在原 CSV 上重跑的代码或表格公式。若实际使用了文件读取或计算工具，请指出学生可查看的工具步骤和返回位置；若平台没有可见记录，请明确写“无可见执行记录”；若无法完整读取或计算 CSV，请写明受阻位置、保留可重跑的代码或公式，数字留空。
+
+【数据字典原文】
+全部240人为教师构造的虚拟参与者，不是真实实验。
+- participant_id：虚拟编号，每人一行。
+- assigned_group：随机排列编号后，每组80人，条件为无提醒、日程提醒、议题介绍。
+- attended：讲座签到，1为出席、0为未出席，所有人的状态均完整。
+- satisfaction：出席者自愿回答的1–5分满意度，越高越满意；空白为未回答或未出席，不能当作0。
+- 组内出席人数和评分分布由教师设定，然后分配给虚拟编号。数据仅展示研究过程，不用于估计现实干预效果。</pre></div>
+
+<h3>四项客观二元核查指标（0 / 1）</h3>
+<table class="rec">
+  <thead><tr><th style="width:24%">指标</th><th style="width:58%">给 1 分的严格条件（任一不满足给 0）</th><th style="width:18%">何时核对</th></tr></thead>
+  <tbody>
+    <tr><td><strong>① 数值正确</strong></td><td>三组的分子、分母、出席率及两种提醒相对无提醒的百分点差全部匹配独立复算参考值（组序或小数格式可不同）。</td><td>P19 冻结后核</td></tr>
+    <tr><td><strong>② 结论范围正确</strong></td><td>明确写明数据为教师构造，且未把组间差异写成现实提醒的因果证据（两项同时满足）。</td><td>同桌先核</td></tr>
+    <tr><td><strong>③ 交付可重跑</strong></td><td>给出可在原 CSV 上直接运行的代码或表格公式，按 <code>assigned_group</code> 分组、<code>attended=1</code> 计分子、全组 80 人计分母，无硬编码答案（哪怕未执行仍可得此分）。</td><td>同桌先核</td></tr>
+    <tr><td><strong>④ 实际执行有可查记录</strong></td><td>学生能打开<strong>同一会话</strong>的平台工具事件、代码执行单元或截图，指出对上传 CSV 的读取或计算，以及至少一组带分子和分母的工具返回（仅在正文声称“已运行”或只贴代码给 0 分）。</td><td>同桌先核</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section class="surface" aria-labelledby="debate-title">
+<h2 id="debate-title">三、两组辩论（15 分钟）</h2>
+<p><strong>定稿辩题</strong>：验收一份 AI Agent 完成的数据分析时，如果时间只够做一件事，应默认“独立复算关键数字”，而不是“审读执行日志”？</p>
+<p class="muted">正方：默认先独立复算关键数字（从指定原始数据与约定口径独立重建一项关键结果）。反方：默认先审读执行日志（追查同一会话的输入、操作、返回与报告对应关系）。立场按开场抽签，论据由各组自行组织，须至少引用今天的两项实证证据，并写明“何种条件会改变我的默认动作”。</p>
+</section>
+
+<details class="after-class">
+<summary>四、课后深读与完整回放（下课后展开）</summary>
+<ol class="steps" style="margin-top:10px">
+  <li><strong>三路独立证据对照回放</strong>：打开 <a href="research.html?reveal=1">研究执行回放（课后完整视图）</a>，逐项比对“真实工具返回（<code>trace-a/b.jsonl</code>）”“原报告原文（<code>report-a/b.md</code>）”与“浏览器独立复算”三路来源。</li>
+  <li><strong>Lu 等（2026）补充材料精读</strong>：对照 SI <strong>Table A5</strong>（筛选漏斗）、<strong>Table A4</strong>（自动审稿人提示敏感性）、<strong>C.2 &amp; D.2.1–D.2.3</strong>（Fig. D6 <code>hidden_states = model.embedding(expr)</code>、Fig. D4 约 57% 测试集重叠、稿 2 未调用温度缩放、稿 3 删去域自适应）。</li>
+  <li><strong>前沿演进对照（AI Scientist-v3，2026年10月）</strong>：阅读 Lange 等（2026）<em>The Agentic Scientist</em>（<a href="https://arxiv.org/abs/2610.18933">arXiv:2610.18933</a> · <a href="https://github.com/SakanaAI/AI-Scientist-v3">GitHub</a>），比较 v3 用 Docker 沙箱编排通用编程 Agent（Claude Code / Codex）、引入 Rubric 门控与密封终评后，为何仍强调事后人工审计。</li>
+  <li><strong>短对照溯源练习</strong>：阅读 Ifargan 等（2025, <em>NEJM AI</em>，<a href="https://doi.org/10.1056/AIoa2400555">DOI</a>）的 <strong>Fig. 1B</strong> 与 <em>data-chaining</em> 设计，任选文中一个数字沿“报告 → 统计结果 → 脚本 → 原始数据”倒查，思考它补齐了哪一环、仍缺哪一环。</li>
+  <li><strong>下周（12月14日）课前阅读</strong>：Köbis 等（2025, <em>Nature</em> 646, 126–134，<a href="https://www.nature.com/articles/s41586-025-09505-x">Nature 正式版</a>）Study 1 与 Study 2。下周将继续使用今天的 240 人公开讲座数据。</li>
+</ol>
+</details>
+</main>
+<footer class="site-footer">计算社会科学导论 · 在浏览器内运行，不上传任何输入</footer>
+<script>
+document.querySelectorAll('button.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+  const text=document.getElementById(btn.dataset.target).textContent;
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true;}catch(e){
+    const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();
+    try{ok=document.execCommand('copy');}catch(_){}
+    t.remove();
+  }
+  btn.textContent=ok?'已复制':'请手动选中复制';btn.classList.toggle('done',ok);
+  setTimeout(()=>{btn.textContent='复制';btn.classList.remove('done');},1800);
+}));
+</script>
+</body></html>
