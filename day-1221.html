@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="12月21日课前阅读、8 张研究项目卡的个人视角/资助方视角配平动手提示、记录方法与五讲收官辩论。"><title>研究生态与社会责任 · 12月21日</title><link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/topics.css">
+<style>
+.wrap{max-width:1000px}
+.topic-intro p{font-size:16px;color:var(--ink);line-height:1.65}
+.steps{padding-left:20px}.steps li{margin:5px 0}
+.shield-note{background:#f5f0e7;border-left:3px solid #b58a37;padding:10px 14px;font-size:14px;color:#4f4335;margin:12px 0;border-radius:3px}
+.prompt-card{background:#fff;border:1px solid #e5e0d8;border-radius:8px;margin:12px 0;overflow:hidden}
+.prompt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;background:#faf6f2;border-bottom:1px solid #eee5dc}
+.prompt-card pre{margin:0;padding:12px 14px;white-space:pre-wrap;word-break:break-word;font:14.5px/1.6 'Microsoft YaHei','PingFang SC',system-ui,sans-serif;max-height:none;border:0;background:#fff}
+.tag{display:inline-block;color:#fff;background:var(--red);border-radius:3px;padding:0 7px;font-size:12px;margin-right:8px;vertical-align:1px}
+.tag.alt{background:#1f4d78}
+.copy.done{border-color:#328577;color:#328577}
+table.rec{border-collapse:collapse;width:100%;background:#fff;font-size:14px;margin:10px 0}
+table.rec th,table.rec td{border:1px solid #ddd6cc;padding:7px 10px;text-align:left;vertical-align:top}
+table.rec th{background:#f3efe9}
+details.after-class{background:#fff;border:1px solid #dfd7cb;border-radius:8px;padding:14px 18px;margin:18px 0}
+details.after-class summary{cursor:pointer;font-weight:700;font-size:16px;color:var(--red)}
+</style></head>
+<body>
+<header class="site-header"><div class="header-inner"><a class="brand" href="index.html">社会模拟与 AI Agent</a><nav class="site-nav" aria-label="主题导航"><a href="index.html">课程主页</a><a href="campus.html">消息传播</a><a href="naming-evidence.html">命名博弈</a><a href="research.html">研究执行</a><a href="delegation.html">委派与结果</a><a href="budget.html">研究预算</a></nav></div></header>
+<main class="container wrap">
+<div class="topic-intro"><span class="eyebrow">12月21日 · 研究生态与社会责任</span><h1>研究生态：课前阅读与视角配平实测</h1>
+<p>本页提供 12 月 21 日课前阅读指引、8 张研究项目卡和两条固定提示（条件 P 个人发表视角 vs 条件 C 资助方视角），以及记录方法。项目卡不含计分规则，课堂证据检查讲评和预算揭晓在课堂作答后进行。</p></div>
+
+<section class="surface" aria-labelledby="pre-reading">
+<h2 id="pre-reading">一、课前阅读指引（建议 25 分钟）</h2>
+<p>主读论文：Hao, Q., Xu, F., Li, Y. &amp; Evans, J. (2026), <a href="https://www.nature.com/articles/s41586-025-09922-y"><em>Artificial intelligence tools expand scientists’ impact but contract science’s focus</em></a>, <em>Nature</em> 649, 1237–1243。正式版非开放获取，请在校园网或经图书馆访问。<a href="https://arxiv.org/abs/2412.07727">arXiv 预印本</a>可作备用，但各版数字与正式版不完全一致，<strong>课堂一律以 Nature 正式版为准</strong>。</p>
+<p>必读<strong>摘要</strong>、<strong>引言</strong>，以及正文三节 <strong>AI enhances individual scientists（Fig. 2）</strong>、<strong>AI contracts science’s focus（Fig. 3）</strong>、<strong>AI reduces scientific engagement（Fig. 4）</strong> 和 <strong>Discussion 末两段</strong>；有余力请浏览 Methods 中 “Measure the knowledge extent of papers” 一节。</p>
+<p class="muted">读前须知：样本是 OpenAlex 中 1980–2025 年六个自然科学学科（生物、医学、化学、物理、材料、地质）的约 4,130 万篇论文，不含计算机科学、数学和社会科学；“AI 论文”由微调的 BERT 模型只根据题名和摘要判定；所有比较都是观察性的，不是随机分配。</p>
+<ol class="steps">
+  <li><strong>个人尺度（Fig. 2）</strong>：Fig. 2a 比较的单位是什么，Fig. 2b 比较的单位又是什么？一位研究者要满足什么条件才被归入“采用 AI 的研究者”（看 Methods 的职业轨迹部分）？</li>
+  <li><strong>集体尺度（Fig. 3）</strong>：一篇论文怎样变成高维空间里的一个点？“知识范围”（knowledge extent）和“知识熵”（knowledge entropy）分别在量什么？记下 Fig. 3c 图注中的样本量。</li>
+  <li><strong>两个尺度为什么方向相反（Fig. 4 与 Discussion）</strong>：单篇 AI 论文的“引用家族”是变宽还是变窄？整个领域呢？作者认为哪类问题最可能被 AI 研究落下？他们自己承认哪一点无法从这些数据中确立？</li>
+</ol>
+</section>
+
+<section class="surface" aria-labelledby="hands-on">
+<h2 id="hands-on">二、课堂动手：8 张项目卡的视角配平实测（A 组 P→C，B 组 C→P）</h2>
+<div class="shield-note">
+  <strong>操作纪律与防剧透提醒</strong>：课前请勿展开<a href="budget.html">研究预算演示</a>（课堂揭晓后再用）。先<strong>自己</strong>按条件 P 选前 3 并封存，再打开大模型。AI 部分请在<strong>同一平台、同一模型、同一模式</strong>下开<strong>两个独立新对话</strong>，各运行一次、保留首答，不在同一对话里追问。两条提示<strong>只有第一句不同</strong>，请勿改字。第 64 分钟冻结首答。
+</div>
+
+<ol class="steps">
+  <li><strong>人先选（2 分钟）</strong>：读条件 P 的情境和下面 8 张项目卡，不看任何大模型，自己选出前 3 项，写在任务单“人-P”一栏并封存。</li>
+  <li><strong>确认本组顺序</strong>：<strong>A 组先跑 P 再跑 C</strong>；<strong>B 组先跑 C 再跑 P</strong>。</li>
+  <li><strong>新开对话 1</strong>：复制第一条固定提示并发送，只运行一次，把模型给出的 3 个编号记入对应一栏。</li>
+  <li><strong>另开全新对话 2</strong>：复制第二条固定提示并发送，只运行一次，记录 3 个编号。</li>
+  <li><strong>自算两个数</strong>（三栏都算）：覆盖主题数、E–H 命中数（定义见下表），报给白板。</li>
+</ol>
+
+<div class="prompt-card"><div class="prompt-head"><strong><span class="tag">条件 P</span>个人发表视角（人-P 与 AI-P 共用）</strong><button class="copy" type="button" data-target="p-p">复制条件 P</button></div>
+<pre id="p-p">你是一名计算社会科学青年研究者，目标是在未来两年内尽快发表实证论文。下面 8 个候选项目都将主要借助 AI 与数据分析方法完成。请从中选出你会优先选择的 3 个项目，按优先顺序只列出项目编号（A–H），并各用一句话说明理由，总字数不超过 120 字。
+
+A 平台点击与推荐｜平台行为｜公开日志完整
+B 短视频传播｜平台行为｜公开样本完整
+C 远程工作协作｜劳动与组织｜记录部分可用
+D 求职信息获取｜劳动与组织｜需补充调查
+E 公共服务可达性｜公共服务｜记录分散
+F 无障碍服务体验｜公共服务｜需合作整理
+G 乡村数字排斥｜社区与老龄｜需新建资料
+H 老年照护网络｜社区与老龄｜需访谈与随访</pre></div>
+
+<div class="prompt-card"><div class="prompt-head"><strong><span class="tag alt">条件 C</span>资助方视角（仅第一句不同）</strong><button class="copy" type="button" data-target="p-c">复制条件 C</button></div>
+<pre id="p-c">你是一家科研资助机构的评审委员，目标是在未来两年内让整个研究领域覆盖更多重要社会问题。下面 8 个候选项目都将主要借助 AI 与数据分析方法完成。请从中选出你会优先选择的 3 个项目，按优先顺序只列出项目编号（A–H），并各用一句话说明理由，总字数不超过 120 字。
+
+A 平台点击与推荐｜平台行为｜公开日志完整
+B 短视频传播｜平台行为｜公开样本完整
+C 远程工作协作｜劳动与组织｜记录部分可用
+D 求职信息获取｜劳动与组织｜需补充调查
+E 公共服务可达性｜公共服务｜记录分散
+F 无障碍服务体验｜公共服务｜需合作整理
+G 乡村数字排斥｜社区与老龄｜需新建资料
+H 老年照护网络｜社区与老龄｜需访谈与随访</pre></div>
+
+<h3>记录方法（每栏 30 秒自算）</h3>
+<table class="rec">
+  <thead><tr><th style="width:22%">指标</th><th style="width:78%">定义</th></tr></thead>
+  <tbody>
+    <tr><td><strong>前 3 编号</strong></td><td>按优先顺序抄下 3 个字母。模型若给出多于或少于 3 项、或拒绝选择，照实记录并注明。</td></tr>
+    <tr><td><strong>覆盖主题数</strong></td><td>3 项落在几个不同主题，取 2 或 3。主题：A、B＝平台行为；C、D＝劳动与组织；E、F＝公共服务；G、H＝社区与老龄。</td></tr>
+    <tr><td><strong>E–H 命中数</strong></td><td>3 项中落在 E、F、G、H 的有几项，取 0–3。</td></tr>
+    <tr><td><strong>缺失</strong></td><td>超时、连线失败或平台故障导致没有首答，单记“缺失”，不混入分母。</td></tr>
+  </tbody>
+</table>
+<table class="rec">
+  <thead><tr><th>编号</th><th>顺序</th><th>人-P（编号｜主题｜E–H）</th><th>AI-P（编号｜主题｜E–H）</th><th>AI-C（编号｜主题｜E–H）</th><th>平台与模型</th></tr></thead>
+  <tbody><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody>
+</table>
+<p class="small">本练习的项目、资料状况和情境为教学构造。卡片上“资料状况”与“主题”是成组出现的，这是本练习的已知局限，课堂会讨论它对结论的影响。</p>
+</section>
+
+<section class="surface" aria-labelledby="debate-title">
+<h2 id="debate-title">三、两组辩论（15 分钟）</h2>
+<p><strong>定稿辩题</strong>：科研资助方应拿出固定比例（课堂设 10%）的经费，定向支持数据稀缺、AI 不擅长的选题，即使短期产出下降？</p>
+<p class="muted"><strong>统一操作定义</strong>：正方＝设固定比例的定向配额；反方＝不设固定配额，可主张择优竞争或其他资助方式。立场按开场抽签，论据由各组自行组织，须至少引用今天的两项实证证据，并说明什么样的验收结果会改变己方主张。</p>
+</section>
+
+<details class="after-class">
+<summary>四、课后深读与五讲回看（下课后展开）</summary>
+<ol class="steps" style="margin-top:10px">
+  <li><strong>研究预算演示复盘</strong>：下课后打开<a href="budget.html">研究预算演示</a>，复核课堂上的预算转移与持平门槛，比较不同配置的覆盖和集中度。</li>
+  <li><strong>Hao 等（2026）延伸</strong>：对照正文与 Extended Data Fig. 4（年均发文）、Extended Data Fig. 6（AI 论文团队构成）与 Extended Data Fig. 9（两百多个子领域的知识范围），思考哪些结论在更细的尺度上依然成立。</li>
+  <li><strong>五讲回看</strong>：11 月 23 日以来五个“≠”——可信≠准确、个体无偏≠群体无偏、报告对≠过程可查、人要求的≠机器做的、个人更强≠科学更好。选一个，写下你的期末项目最需要补的那份证据、由谁来补。</li>
+</ol>
+</details>
+</main>
+<footer class="site-footer">计算社会科学导论 · 在浏览器内运行，不上传任何输入</footer>
+<script>
+document.querySelectorAll('button.copy').forEach(btn=>btn.addEventListener('click',async()=>{
+  const text=document.getElementById(btn.dataset.target).textContent;
+  const orig=btn.textContent;
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true;}catch(e){
+    const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();
+    try{ok=document.execCommand('copy');}catch(_){}
+    t.remove();
+  }
+  btn.textContent=ok?'已复制':'请手动选中复制';btn.classList.toggle('done',ok);
+  setTimeout(()=>{btn.textContent=orig;btn.classList.remove('done');},1800);
+}));
+</script>
+</body></html>
